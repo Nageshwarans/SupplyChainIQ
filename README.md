@@ -47,6 +47,9 @@ update this repo after that.
 - 72.35% customers purchased more than once
 - Regular customers are 39.5% but they give 87.6% of known
   customer revenue
+![Monthly revenue](assets/monthly_revenue_trend.png)
+![Demand forecast](assets/demand_forecast_vs_actual.png)
+![Customer segments](assets/customer_segments.png)
 
 One thing I understood from this data is, few regular customers
 are giving most of the revenue. So retaining them is more
