@@ -1,100 +1,89 @@
-# SupplyChainIQ Analytics
+# SupplyChainIQ
 
-Hi, I am Nageshwaran S, a fresher looking for data analyst roles.
-This is my end-to-end project: real transaction data, cleaned in
-Python, loaded into PostgreSQL as a star schema, analysed with SQL
-and notebooks, then demand forecasting and customer segmentation
-with scikit-learn. The Power BI dashboard is my next phase - the
-data model, DAX measures and connection steps are ready in
-`powerbi/`, and I will build it in Power BI Desktop on Windows.
+This is my supply chain analytics project. I wanted to do one full
+project instead of only small notebooks, so I took a real retail
+dataset and worked on it step by step - cleaning, SQL, EDA and
+then some ML.
 
-## Data
+Dataset is Online Retail II from UCI. It has transactions from a
+UK based online gift shop, from Dec 2009 to Dec 2011. Total
+1,067,371 rows.
+https://archive.ics.uci.edu/dataset/502/online+retail+ii
 
-Online Retail II from the UCI Machine Learning Repository - real
-transactions from a UK online giftware wholesaler, Dec 2009 to
-Dec 2011, 1,067,371 invoice lines.
-Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
-(CC BY 4.0, details in `docs/data-dictionary.md`).
+## What I have done
 
-## What I did, phase by phase
+First I cleaned the data in Python. There were duplicate rows,
+cancelled orders, missing customer ids and some non product rows
+like postage. After cleaning I got 1,003,214 valid sales rows.
+This part is in `notebooks/01_data_cleaning_etl.ipynb`.
 
-1. **Setup and data collection** - downloaded the dataset with a
-   script (`src/etl.py`), documented columns and licence.
-2. **Data engineering** - inspected quality, dropped 34,335 exact
-   duplicates, flagged cancellations and non-product codes
-   (postage, bank charges), defined a valid sale, engineered
-   revenue and date features, exported cleaned data.
-   Notebook: `notebooks/01_data_cleaning_etl.ipynb`
-3. **PostgreSQL** - star schema with primary/foreign keys
-   (`sql/01_schema.sql`), views, and 12 business queries.
-   Loader uses SQLAlchemy + psycopg with chunked COPY.
-   Validated on a real PostgreSQL 16.2: database revenue and
-   orders match pandas exactly, 0 orphan rows.
-4. **EDA** - revenue trend, countries, products, order values,
-   repeat customers, cancellations.
-   Notebook: `notebooks/02_eda.ipynb`
-5. **Power BI (later phase)** - star model, relationships, DAX
-   measures and Power Query connection steps prepared in `powerbi/`.
-   Dashboard to be built in Power BI Desktop on Windows.
-6. **Machine learning** - weekly demand forecasting (Linear
-   Regression vs Random Forest vs Gradient Boosting vs XGBoost,
-   time-based split) and RFM + K-Means customer segmentation.
-   Notebook: `notebooks/03_machine_learning.ipynb`,
-   report: `docs/ml-evaluation-report.md`
-7. **Documentation** - data dictionary, technical documentation,
-   Windows setup guide, interview notes and presentation outline
-   in `docs/`. Tests in `tests/`.
+Then I made a star schema in PostgreSQL - one fact table and
+customer, product, date, country dimension tables. SQL files are
+in `sql/` folder. I also wrote some business queries like monthly
+revenue, top products, repeat customers and country wise sales.
 
-## Results from my run
+For EDA I checked revenue trend, top countries, top products,
+order value and cancellations. Notebook is
+`notebooks/02_eda.ipynb`. Charts are inside the notebook.
 
-- Valid sales: 1,003,214 rows, revenue **GBP 19,642,692.15**,
-  39,516 orders, average order value GBP 497.08
-- 5,852 known customers, 4,707 products, 43 countries
-- UK is 85.53% of revenue; November is the peak month both years
-- 72.35% of known customers ordered more than once
-- Cancellations: GBP 716,425.97, about 3.65% of revenue
-- Guest checkout: 22.59% of sale rows have no customer id
-- Demand forecast (weekly units): Random Forest best,
-  MAE 27,878 units, MAPE 18.04% on the last 19 weeks
-- Segmentation: 39.5% of known customers (regular buyers) bring
-  87.6% of known-customer revenue
+In ML part I tried weekly demand forecasting. I compared Linear
+Regression, Random Forest, Gradient Boosting and XGBoost.
+Random Forest gave better result, MAPE around 18%. I also did
+RFM + K-Means for customer segmentation. This is in
+`notebooks/03_machine_learning.ipynb`.
 
-![Monthly revenue](assets/monthly_revenue_trend.png)
-![Data model](assets/data_model_diagram.png)
-![Demand forecast](assets/demand_forecast_vs_actual.png)
+Power BI dashboard is still pending. I have prepared the data
+model, DAX measures and connection steps in `powerbi/` folder.
+I will build the dashboard in Power BI Desktop on Windows and
+update this repo after that.
 
-## Run it
+## Some results
 
-Windows step-by-step: `docs/windows-setup.md` (Python, VS Code,
-Jupyter, PostgreSQL + pgAdmin, `.env` setup, later Power BI).
+- Total revenue: GBP 19,642,692
+- Total orders: 39,516
+- Average order value: GBP 497
+- UK alone is 85.53% of revenue
+- November month sales is high in both years
+- 72.35% customers purchased more than once
+- Regular customers are 39.5% but they give 87.6% of known
+  customer revenue
 
-```bash
+One thing I understood from this data is, few regular customers
+are giving most of the revenue. So retaining them is more
+important than only getting new customers.
+
+## How to run
+
+I have written Windows setup steps in `docs/windows-setup.md`.
+
+```
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+.venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env             # fill in your PostgreSQL password
-python -m src.etl                # download + clean the data
-python -m src.load_to_db         # load PostgreSQL star schema
+copy .env.example .env
+python -m src.etl
+python -m src.load_to_db
 python -m src.kpis
 python -m src.ml
-pytest
 ```
 
-The raw download (44 MB) and cleaned file stay local and are
-gitignored; `data/sample/` has 1,000-row samples so the repo shows
-the data shape. Database password goes in `.env`, never in git.
+Raw data is big so I did not upload full data. Sample data is in
+`data/sample/` folder. Put your PostgreSQL password in `.env`
+file, don't upload that file to GitHub.
 
-## Project structure
+## Folders
 
-```
-notebooks/   01 cleaning/ETL, 02 EDA, 03 machine learning (executed)
-src/         etl.py, load_to_db.py, kpis.py, ml.py
-sql/         schema, views, analysis queries
-powerbi/     data model, DAX measures, Power Query steps (later phase)
-docs/        data dictionary, technical doc, Windows setup, interview notes
-assets/      charts and data model diagram
-outputs/     cleaning/KPI/ML/DB validation results, query results
-models/      saved forecast and segmentation models
-data/sample/ 1,000-row samples of cleaned and star-schema tables
-tests/       pytest tests for ETL and ML helpers
-```
+- `notebooks/` - cleaning, EDA and ML notebooks
+- `src/` - python scripts
+- `sql/` - schema and queries
+- `powerbi/` - model and DAX measures, dashboard pending
+- `docs/` - data dictionary, setup guide and my notes
+- `outputs/` - results from my run
+- `data/sample/` - sample cleaned data
+
+## Next I want to do
+
+- Build Power BI dashboard and add screenshots
+- Add chart images in assets folder
+- Improve demand forecasting for product level, currently that
+  result is not that good because of bulk orders
