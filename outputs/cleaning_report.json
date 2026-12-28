@@ -1,0 +1,20 @@
+{
+  "raw_rows": 1067371,
+  "missing_description": 4382,
+  "missing_customer_id": 243007,
+  "duplicate_rows_dropped": 34335,
+  "cancellation_rows": 19104,
+  "non_product_rows": 5980,
+  "quantity_le_zero_rows": 22496,
+  "price_le_zero_rows": 6019,
+  "valid_sale_rows": 1003214,
+  "cleaned_rows": 1033036,
+  "outlier_rows_flagged": 1914,
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00",
+  "dim_customer_rows": 5852,
+  "dim_product_rows": 4707,
+  "dim_date_rows": 739,
+  "dim_country_rows": 43,
+  "fact_sales_rows": 1003214
+}
