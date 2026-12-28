@@ -1,0 +1,96 @@
+{
+  "demand_forecasting": {
+    "weekly_total": {
+      "weeks": 96,
+      "train_weeks": 77,
+      "test_weeks": 19,
+      "test_from_week": "2011-08-01",
+      "avg_weekly_units_test": 140451.58,
+      "results": {
+        "Linear Regression": {
+          "MAE": 30512.59,
+          "RMSE": 42237.17,
+          "MAPE_pct": 18.92
+        },
+        "Random Forest": {
+          "MAE": 27878.14,
+          "RMSE": 38753.5,
+          "MAPE_pct": 18.04
+        },
+        "Gradient Boosting": {
+          "MAE": 32489.6,
+          "RMSE": 43689.82,
+          "MAPE_pct": 20.81
+        },
+        "XGBoost": {
+          "MAE": 40091.45,
+          "RMSE": 49818.86,
+          "MAPE_pct": 26.27
+        }
+      },
+      "best_model": "Random Forest"
+    },
+    "top20_product_panel_log_target": {
+      "panel_rows": 2040,
+      "test_rows": 400,
+      "avg_weekly_units_per_product_test": 749.23,
+      "max_weekly_units_one_product_test": 80995,
+      "results": {
+        "Linear Regression": {
+          "MAE": 573.47,
+          "RMSE": 4095.63,
+          "MAPE_pct": 120.32
+        },
+        "Random Forest": {
+          "MAE": 506.68,
+          "RMSE": 4092.52,
+          "MAPE_pct": 73.06
+        },
+        "Gradient Boosting": {
+          "MAE": 493.85,
+          "RMSE": 4089.86,
+          "MAPE_pct": 79.87
+        },
+        "XGBoost": {
+          "MAE": 504.93,
+          "RMSE": 4090.39,
+          "MAPE_pct": 86.93
+        }
+      },
+      "best_model": "Gradient Boosting"
+    }
+  },
+  "customer_segmentation": {
+    "customers_segmented": 5852,
+    "silhouette_by_k": {
+      "2": 0.4444,
+      "3": 0.3508,
+      "4": 0.3652,
+      "5": 0.3404,
+      "6": 0.3358
+    },
+    "chosen_k": 2,
+    "profiles": [
+      {
+        "segment": 0,
+        "customers": 3540,
+        "avg_recency_days": 297.54,
+        "avg_frequency": 2.09,
+        "avg_monetary_gbp": 599.62,
+        "total_monetary_gbp": 2122642.17,
+        "customer_share_pct": 60.49,
+        "revenue_share_pct": 12.44
+      },
+      {
+        "segment": 1,
+        "customers": 2312,
+        "avg_recency_days": 51.16,
+        "avg_frequency": 12.62,
+        "avg_monetary_gbp": 6464.5,
+        "total_monetary_gbp": 14945925.8,
+        "customer_share_pct": 39.51,
+        "revenue_share_pct": 87.56
+      }
+    ]
+  }
+}

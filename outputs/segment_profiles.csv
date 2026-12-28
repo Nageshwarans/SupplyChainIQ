@@ -1,0 +1,3 @@
+segment,customers,avg_recency_days,avg_frequency,avg_monetary_gbp,total_monetary_gbp,customer_share_pct,revenue_share_pct
+0,3540,297.54,2.09,599.62,2122642.17,60.49,12.44
+1,2312,51.16,12.62,6464.5,14945925.8,39.51,87.56

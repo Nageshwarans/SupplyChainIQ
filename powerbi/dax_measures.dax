@@ -1,0 +1,47 @@
+// DAX measures for the Power BI phase (to be built later in
+// Power BI Desktop on Windows, connected to PostgreSQL).
+// Create these in a measures table or on fact_sales.
+
+Total Revenue = SUM ( fact_sales[revenue] )
+
+Total Orders = DISTINCTCOUNT ( fact_sales[invoice] )
+
+Total Units = SUM ( fact_sales[quantity] )
+
+Avg Order Value = DIVIDE ( [Total Revenue], [Total Orders] )
+
+Known Customers = DISTINCTCOUNT ( fact_sales[customer_id] )
+
+Products Sold = DISTINCTCOUNT ( fact_sales[stock_code] )
+
+Revenue Share % =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALL ( dim_country ) )
+)
+
+Guest Checkout Rows =
+CALCULATE ( COUNTROWS ( fact_sales ), ISBLANK ( fact_sales[customer_id] ) )
+
+Guest Checkout % =
+DIVIDE ( [Guest Checkout Rows], COUNTROWS ( fact_sales ) )
+
+Revenue Previous Month =
+CALCULATE ( [Total Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+
+Revenue MoM % =
+DIVIDE ( [Total Revenue] - [Revenue Previous Month], [Revenue Previous Month] )
+
+Revenue YTD =
+TOTALYTD ( [Total Revenue], dim_date[date] )
+
+Repeat Customers =
+COUNTROWS (
+    FILTER (
+        ADDCOLUMNS (
+            VALUES ( fact_sales[customer_id] ),
+            "Orders", CALCULATE ( DISTINCTCOUNT ( fact_sales[invoice] ) )
+        ),
+        [Orders] > 1
+    )
+)
