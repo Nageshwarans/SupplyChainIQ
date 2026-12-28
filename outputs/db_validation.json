@@ -1,0 +1,17 @@
+{
+  "postgres_version": "PostgreSQL 16.2 on x86_64-pc-linux-gnu",
+  "table_row_counts": {
+    "dim_customer": 5852,
+    "dim_product": 4707,
+    "dim_date": 739,
+    "dim_country": 43,
+    "fact_sales": 1003214
+  },
+  "db_total_revenue_gbp": 19642692.15,
+  "pandas_total_revenue_gbp": 19642692.15,
+  "revenue_matches": true,
+  "db_total_orders": 39516,
+  "pandas_total_orders": 39516,
+  "orphan_fact_rows": 0,
+  "queries_run": 12
+}
